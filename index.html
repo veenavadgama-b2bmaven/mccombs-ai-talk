@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Try It Tonight — 5 Things You Can Build With Claude Code</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  --purple: #3b1f6e;
+  --purple-light: #5a2e9e;
+  --purple-pale: #f5efff;
+  --accent: #25bab9;
+  --bg: #faf9fc;
+  --text: #1a1a2e;
+  --text-muted: #666;
+  --border: #e8e5f0;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Onest", sans-serif;
+  margin: 0; padding: 0;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 780px; margin: 0 auto; padding: 40px 24px 80px; }
+header {
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%);
+  color: white;
+  padding: 48px 24px 40px;
+  text-align: center;
+}
+header h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+header .sub {
+  font-size: 16px;
+  opacity: 0.92;
+  max-width: 560px;
+  margin: 0 auto;
+}
+header .badge {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 14px;
+  background: var(--accent);
+  color: var(--purple);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.intro {
+  background: white;
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 20px 22px;
+  margin: 24px 0 32px;
+  font-size: 15px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.intro strong { color: var(--purple); }
+h2 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 40px 0 12px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 24px 26px;
+  margin: 16px 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  border: 1px solid var(--border);
+}
+.card .num {
+  display: inline-block;
+  background: var(--purple-pale);
+  color: var(--purple);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  letter-spacing: 0.3px;
+}
+.card h3 {
+  margin: 10px 0 6px;
+  font-size: 20px;
+  color: var(--purple);
+}
+.card .what {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.prompt-wrap { position: relative; margin: 10px 0 14px; }
+.prompt {
+  background: #1a1a2e;
+  color: #e8e5f0;
+  font-family: "SF Mono", "Menlo", "Monaco", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 16px 50px 16px 18px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(37, 186, 185, 0.9);
+  color: #1a1a2e;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: inherit;
+}
+.copy-btn:hover { background: var(--accent); }
+.copy-btn.copied { background: #27ae60; color: white; }
+.tips {
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--purple-pale);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-top: 10px;
+}
+.tips strong { color: var(--purple); }
+.tips ul { margin: 6px 0 0; padding-left: 18px; }
+.tips li { margin: 3px 0; }
+.disciplines {
+  background: white;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin: 28px 0;
+  border: 2px dashed var(--accent);
+}
+.disciplines h3 {
+  margin: 0 0 12px;
+  color: var(--purple);
+  font-size: 17px;
+}
+.disciplines ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.disciplines li strong { color: var(--purple); }
+footer {
+  text-align: center;
+  margin-top: 60px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+footer a {
+  color: var(--purple);
+  font-weight: 600;
+  text-decoration: none;
+}
+footer a:hover { text-decoration: underline; }
+footer .tagline {
+  margin-top: 16px;
+  font-family: "SF Mono", "Menlo", monospace;
+  color: var(--accent);
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  header h1 { font-size: 24px; }
+  header .sub { font-size: 14px; }
+  .wrap { padding: 20px 16px 60px; }
+  .card { padding: 18px 18px; }
+  .prompt { font-size: 12px; padding: 14px 46px 14px 14px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Try It Tonight</h1>
+  <div class="sub">Five things you can build with Claude Code this week. Every prompt is copy-paste ready. Bookmark this page.</div>
+  <div class="badge">Built with Claude Code · ~20 minutes</div>
+</header>
+
+<div class="wrap">
+
+<div class="intro">
+  <strong>Read this first.</strong> These prompts assume you have <strong>Claude.ai</strong> (free tier works) or <strong>Claude Code</strong> installed on your laptop. Claude.ai is fine to start — move to Claude Code when you're ready to do real work with file access. Every prompt below is a <em>starter</em>: paste it, then iterate in a conversation until it works for you.
+</div>
+
+<div class="disciplines">
+  <h3>Four disciplines that make AI useful instead of frustrating</h3>
+  <ol>
+    <li><strong>Brainstorm first.</strong> Don't jump to "build me X." Start with "help me think about Y." Let the AI shape the problem before it shapes the solution.</li>
+    <li><strong>Write a plan.</strong> Ask the AI to write down what it's going to do before it does it. Review the plan. Course-correct. Then execute.</li>
+    <li><strong>Save context.</strong> Create markdown files the AI can read — your notes, preferences, prior decisions. This becomes the AI's long-term memory.</li>
+    <li><strong>Ask for a resume prompt.</strong> At the end of every session: "Write me a prompt that'll get us back to this exact place next time." Paste it to reopen later.</li>
+  </ol>
+</div>
+
+<h2>The Five Use Cases</h2>
+
+<!-- USE CASE 1 -->
+<div class="card">
+  <span class="num">USE CASE 01</span>
+  <h3>Interview Prep in 10 Minutes</h3>
+  <div class="what">Paste a job description and a company name. Get a briefing: what they do, recent news, likely questions, STAR-story answers tailored to the role.</div>
+  <div class="prompt-wrap">
+    <div class="prompt" id="p1">You are helping me prepare for a job interview. I'll paste the job description and the company URL below.
+
+Your job:
+1. Summarize what the company actually does, in 3 sentences.
+2. Pull 3 recent (last 6 months) news items or announcements about them that a candidate should know.
+3. Write 5 likely interview questions they'll ask, from easiest to hardest.
+4. For each question, draft a STAR-format answer I could use — use placeholder examples if needed and flag them clearly.
+5. Suggest 3 smart questions I should ask them at the end of the interview.
+
+Keep it under 800 words total. Be specific, not generic.
+
+Job description:
+[PASTE JD HERE]
+
+Company URL:
+[PASTE URL HERE]</div>
+    <button class="copy-btn" data-target="p1">Copy</button>
+  </div>
+  <div class="tips"><strong>Pro tip:</strong> After Claude responds, ask "now rewrite the STAR answers using these real experiences from my resume: [paste 3 bullets]". Iteration is where it gets good.</div>
+</div>
+
+<!-- USE CASE 2 -->
+<div class="card">
+  <span class="num">USE CASE 02</span>
+  <h3>Personal Job-Hunt Pipeline Tracker</h3>
+  <div class="what">Turn your scattered "I applied to X, haven't heard back" chaos into a real funnel analysis. Analytics students — this is your language.</div>
+  <div class="prompt-wrap">
+    <div class="prompt" id="p2">I want to treat my job hunt like a real marketing funnel. Help me build a system.
+
+Stages I want to track:
+- Applied
+- First recruiter screen
+- Technical / case interview
+- On-site / final round
+- Offer
+- Accepted
+
+For each application, I want to track: company, role, date applied, current stage, days since last contact, follow-up date, source (referral / LinkedIn / job board / career fair).
+
+Build me:
+1. A markdown template file I can duplicate per application — save it as a recipe I can reuse.
+2. A weekly review prompt that scans all my applications and tells me: which to follow up on, my conversion rate between stages, where my funnel is leaking, and what to do about it.
+3. A simple plain-text "dashboard" view I can paste into Notion / Google Sheets / a spreadsheet that updates when I change inputs.
+
+Start by writing a plan for this. Show me the plan before you build anything.</div>
+    <button class="copy-btn" data-target="p2">Copy</button>
+  </div>
+  <div class="tips"><strong>Analytics hook:</strong> Once you have 20+ applications tracked, ask Claude to do a conversion-rate analysis by source. The best source (referral? LinkedIn? career fair?) is where you should double down.</div>
+</div>
+
+<!-- USE CASE 3 -->
+<div class="card">
+  <span class="num">USE CASE 03</span>
+  <h3>Class Project → Portfolio Piece</h3>
+  <div class="what">Take that marketing analytics project you did last semester and turn it into a recruiter-ready case study with a clean narrative arc.</div>
+  <div class="prompt-wrap">
+    <div class="prompt" id="p3">I did a class project and I want to turn it into a portfolio piece I can show recruiters. I'll paste the project description and my output below.
+
+Your job:
+1. Identify the strongest insight or result from this project — the single thing that would make a recruiter lean in.
+2. Rewrite the project as a 1-page case study with this structure:
+   - Problem (2 sentences — what was the ask?)
+   - Approach (3-4 bullets — what method, what data, what tools)
+   - Result (1 hero number + 1-2 supporting findings)
+   - Impact (what changed as a result / what you would do next)
+3. Write 3 different versions of the headline — I'll pick the one that lands best.
+4. Draft a 30-second elevator pitch I could say out loud at a career fair.
+5. Flag anything in my original write-up that's too academic or too hedge-y for a recruiter audience.
+
+Be brutal about the hedging. Recruiters want confidence.
+
+Project description:
+[PASTE PROJECT DESCRIPTION]
+
+My output / findings:
+[PASTE YOUR WORK]</div>
+    <button class="copy-btn" data-target="p3">Copy</button>
+  </div>
+  <div class="tips"><strong>Follow-up prompt:</strong> "Now write a LinkedIn post version of this — under 200 words, no hashtags, written like a person not a marketer."</div>
+</div>
+
+<!-- USE CASE 4 -->
+<div class="card">
+  <span class="num">USE CASE 04</span>
+  <h3>Coffee Chat Research (Before You Click Accept)</h3>
+  <div class="what">Someone just scheduled a 20-minute coffee with you. Instead of showing up with nothing, show up knowing them. 5 minutes of work, 10x better conversation.</div>
+  <div class="prompt-wrap">
+    <div class="prompt" id="p4">I have a coffee chat scheduled with someone. I'll paste their LinkedIn profile text below (copy it from their profile page).
+
+Your job:
+1. Summarize their career arc in 3 bullets — what they've done, where they are now, what's their most recent role about.
+2. Identify 3 specific things about their background that could be natural conversation starters.
+3. Write 5 thoughtful questions I could ask them — questions that only make sense because I looked at their profile, not generic "what's a day in the life" filler.
+4. Flag any shared connections or schools in common that I should mention.
+5. Suggest 1 thing about me I should bring up early to give them something to anchor on.
+
+Make me sound curious and prepared, not like I'm reading from a script.
+
+LinkedIn profile:
+[PASTE LINKEDIN TEXT]</div>
+    <button class="copy-btn" data-target="p4">Copy</button>
+  </div>
+  <div class="tips"><strong>Why this works:</strong> Preparation is the #1 differentiator in networking conversations. Most 22-year-olds show up cold. This prompt gets you to "warm and prepared" in 5 minutes.</div>
+</div>
+
+<!-- USE CASE 5 -->
+<div class="card">
+  <span class="num">USE CASE 05</span>
+  <h3>Your Daily "Job Hunt Radar" Agent</h3>
+  <div class="what">An agent that scans what you care about, filters the noise, and tells you where to focus today. Build it once, run it every morning.</div>
+  <div class="prompt-wrap">
+    <div class="prompt" id="p5">I want to build a personal "radar" that I run each morning during job-hunt season. It should take me 5 minutes to run and give me a daily action list.
+
+Help me design it. Things I want it to check:
+- New postings in my target roles (marketing analyst / growth / digital marketing / brand)
+- Companies I follow that posted anything hiring-related this week
+- LinkedIn activity from people in my network (job changes, promotions, reposts)
+- Any commitments I made yesterday (follow-up emails, deliverables, deadlines)
+- A 3-item action list for today ranked by what moves me closest to a job
+
+Walk me through this as a plan FIRST. Before you write any code or prompts, ask me:
+1. What 5-10 target companies should it watch?
+2. What roles should it scan for?
+3. Where do I keep my existing application tracker (if anywhere)?
+4. Do I have Claude.ai / ChatGPT / Claude Code set up, or should we start with the simplest version?
+
+Then build the simplest version that works TODAY. We can add features later.</div>
+    <button class="copy-btn" data-target="p5">Copy</button>
+  </div>
+  <div class="tips"><strong>This is the "becoming agent."</strong> You'll build it as a workflow (you answer the questions, it runs). Over time, as you feed it your profile and preferences, it gets tighter until it runs mostly on its own. That's how real AI-leveraged work evolves.</div>
+</div>
+
+<h2>Tips From the Talk</h2>
+<p style="font-size: 14px; color: var(--text-muted); margin: 0 0 16px;">Eight practical habits that make AI useful instead of frustrating.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+  <div style="background: white; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+    <div style="font-weight: 700; color: var(--purple); font-size: 14px; margin-bottom: 6px;">1. Speak, don't type</div>
+    <div style="font-size: 13px; color: var(--text);">When you speak, you provide more context — it's more natural. <em>Consider <strong>Wispr Flow</strong>.</em></div>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+    <div style="font-weight: 700; color: var(--purple); font-size: 14px; margin-bottom: 6px;">2. Make it a thought partner</div>
+    <div style="font-size: 13px; color: var(--text);">Tell your AI you expect it to challenge you when you brainstorm. <em>Follow Nicole Leffer and Charlie Treadwell on LinkedIn for prompt inspiration.</em></div>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+    <div style="font-weight: 700; color: var(--purple); font-size: 14px; margin-bottom: 6px;">3. Cross-AI prompts</div>
+    <div style="font-size: 13px; color: var(--text);">Ask one AI to write a prompt for a different AI. <em>Great when you want to use a design AI.</em></div>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+    <div style="font-weight: 700; color: var(--purple); font-size: 14px; margin-bottom: 6px;">4. AI-assisted design briefs</div>
+    <div style="font-size: 13px; color: var(--text);">Use AI design tools to mock up images that help a real designer understand your vision. <em>Feed your brand guide and writing style guide.</em></div>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+    <div style="font-weight: 700; color: var(--purple); font-size: 14px; margin-bottom: 6px;">5. Always save context</div>
+    <div style="font-size: 13px; color: var(--text);">Constantly ask your AI to save context, update plans, and maintain a source directory where all your plans live. <em>Obsidian works great for viewing markdown files.</em></div>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+    <div style="font-weight: 700; color: var(--purple); font-size: 14px; margin-bottom: 6px;">6. Ask for a resume prompt</div>
+    <div style="font-size: 13px; color: var(--text);">At the end of an important session, ask the AI to give you the opening prompt for next time. <em>Save frequent prompts in Apple Notes or an Obsidian cheatsheet.</em></div>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+    <div style="font-weight: 700; color: var(--purple); font-size: 14px; margin-bottom: 6px;">7. Create a "soul doc"</div>
+    <div style="font-size: 13px; color: var(--text);">Talk to your AI about your working style. Have it save your preferences to memory. <em>Example: "Don't make anything up. Define the metrics you use. Challenge me. No need to praise me. Help me pace myself."</em></div>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+    <div style="font-weight: 700; color: var(--purple); font-size: 14px; margin-bottom: 6px;">8. Ask this every day</div>
+    <div style="font-size: 13px; color: var(--text);"><strong>"How can AI help me do this?"</strong> <em>Make it a habit. Ask it before every new task.</em></div>
+  </div>
+</div>
+
+<h2>20 Project Ideas to Try</h2>
+<p style="font-size: 14px; color: var(--text-muted); margin: 0 0 16px;">Ten personal. Ten graduate-student career-building. Every one of these is buildable in Claude Code in an afternoon.</p>
+
+<h3 style="color: var(--purple); font-size: 15px; margin-top: 24px; margin-bottom: 8px;">🏠 Personal Life</h3>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">1. Weekly meal planner + grocery list</strong><br>
+    <span style="color: var(--text-muted);">Based on your dietary needs, budget, and what's already in your fridge.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">2. Budget tracker</strong><br>
+    <span style="color: var(--text-muted);">Drop in your bank statements, get categorized spending + trend analysis.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">3. Travel itinerary builder</strong><br>
+    <span style="color: var(--text-muted);">Destination + interests + number of days → a day-by-day plan you can actually use.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">4. Recipe remix tool</strong><br>
+    <span style="color: var(--text-muted);">Paste a recipe → get it adapted for dietary restrictions or ingredients you have.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">5. Personal reading list curator</strong><br>
+    <span style="color: var(--text-muted);">Based on your interests, goals, and what you've already liked. With summaries.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">6. Weekly reflection journal</strong><br>
+    <span style="color: var(--text-muted);">Personalized prompts based on what you told the AI about your week.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">7. Home project tracker</strong><br>
+    <span style="color: var(--text-muted);">List + priority + cost estimates. Add photos, get repair recommendations.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">8. Gift idea generator</strong><br>
+    <span style="color: var(--text-muted);">Describe the person, occasion, and budget — get personalized gift suggestions.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">9. Workout plan builder</strong><br>
+    <span style="color: var(--text-muted);">Based on your goals, available time, and what equipment you have.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">10. Event planning assistant</strong><br>
+    <span style="color: var(--text-muted);">From "I want to host a dinner party" to menu + timeline + shopping list.</span>
+  </div>
+</div>
+
+<h3 style="color: var(--purple); font-size: 15px; margin-top: 28px; margin-bottom: 8px;">🎓 Grad Student & Career</h3>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">11. Interview prep briefing</strong><br>
+    <span style="color: var(--text-muted);">JD + company URL → research + likely questions + STAR answer drafts in 10 minutes.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">12. Portfolio piece builder</strong><br>
+    <span style="color: var(--text-muted);">Turn that class project into a recruiter-ready case study with a clean narrative.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">13. Coffee chat prep</strong><br>
+    <span style="color: var(--text-muted);">Paste a LinkedIn profile → conversation starters + smart questions to ask.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">14. Job-hunt pipeline tracker</strong><br>
+    <span style="color: var(--text-muted);">Treat your applications like a funnel. Weekly analysis. Where's it leaking?</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">15. Daily job-hunt radar agent</strong><br>
+    <span style="color: var(--text-muted);">Morning check-in with new postings in your target roles + today's action list.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">16. Resume tailoring assistant</strong><br>
+    <span style="color: var(--text-muted);">Rewrite your resume for each specific JD. Keeps every version tracked.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">17. Market research one-pager</strong><br>
+    <span style="color: var(--text-muted);">Pick a company, get a competitive analysis + SWOT + positioning notes.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">18. Study guide generator</strong><br>
+    <span style="color: var(--text-muted);">Class materials → topic breakdown + practice questions + flashcards.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">19. Cover letter generator</strong><br>
+    <span style="color: var(--text-muted);">Tailored per role. Tone matches the company. Uses your actual experience.</span>
+  </div>
+  <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-size: 13px;">
+    <strong style="color: var(--purple);">20. Class project → LinkedIn post</strong><br>
+    <span style="color: var(--text-muted);">Turn your academic work into a professional post. Under 200 words. No hashtags.</span>
+  </div>
+</div>
+
+<h2>Next Week's Homework</h2>
+<div class="card">
+  <h3 style="color: var(--purple);">Pick one. Commit 30-45 minutes a day for 5 days.</h3>
+  <p style="font-size: 14px; color: var(--text-muted); margin: 10px 0 0;">
+    Don't try all five. Pick the one that solves a real problem you have <em>this week</em>. Spend 30-45 minutes a day for 5 days working on it. Save what works as a markdown file — that's the start of your own "use case directory." By Friday you'll have two things: a working tool, and proof that you can build with AI. That proof is what makes you more marketable than the next résumé in the pile.
+  </p>
+</div>
+
+<footer>
+  <p>Thanks for coming to the talk. If you build something cool, <a href="https://www.linkedin.com/in/veenavadgama" target="_blank" rel="noopener">find me on LinkedIn</a> and tell me about it.</p>
+  <p>— Veena Vadgama, CMO at CampusIQ</p>
+  <div class="tagline">// let's be legends</div>
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const targetId = btn.getAttribute('data-target');
+    const text = document.getElementById(targetId).innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1800);
+    } catch (e) {
+      btn.textContent = 'Press ⌘C';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
